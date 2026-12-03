@@ -6,42 +6,9 @@ import rupay from "../assets/images/paymentMethods/rupay.webp";
 import upi from "../assets/images/paymentMethods/upi.webp";
 import logo from "../assets/images/white-logo.png";
 import { FaFacebookF, FaInstagram, FaPinterest, FaYoutube } from "react-icons/fa6";
+import SubscribeForm from "./SubscribeFrom";
 
 const Footer = () => {
-  // Newsletter form: "email" holds what is typed, "subscribed" switches to a thank-you message.
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [subscriptionError, setSubscriptionError] = useState("");
-
-  const handleSubscribe = async (event: FormEvent) => {
-    event.preventDefault(); // stop the page from reloading
-    if (submitting) return;
-
-    setSubmitting(true);
-    setSubscriptionError("");
-
-    try {
-      const endpoint = import.meta.env.NEWSLETTER_URL;
-      if (!endpoint) throw new Error("Newsletter service is not configured");
-
-      const response = await fetch(endpoint, {
-        method: "POST",
-        // Formspree replies with JSON (not a redirect page) when we ask for it.
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email: email.trim() }),
-      });
-      if (!response.ok) throw new Error("Newsletter subscription failed");
-
-      setSubscribed(true);
-      setEmail("");
-    } catch {
-      setSubscriptionError("Unable to subscribe right now. Please try again later.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
   const paymentMethods = [
     { id: 1, name: "Visa", image: visa },
     { id: 2, name: "Mastercard", image: mastercard },
@@ -128,39 +95,7 @@ const Footer = () => {
           <div className="ftrBox col-span-2 md:col-span-3 lg:col-span-1 flex flex-col items-start gap-2">
             <h3 className="ftr-title font-semibold uppercase text-sm sm:text-base">Newsletter</h3>
             <p className="text-sm sm:text-base">Subscribe to get special offers,<br className="hidden lg:block" /> beauty tips and more.</p>
-
-            {subscribed ? (
-              <p className="mt-2 text-sm text-light-pink" role="status">
-                Thank you for subscribing!
-              </p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="mt-2 flex w-full max-w-md overflow-hidden rounded-sm">
-                {/* Hidden label: screen readers read it, sighted users see the placeholder */}
-                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  disabled={submitting}
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Enter your email address"
-                  className="min-w-0 flex-1 bg-white px-4 py-3 text-sm text-gray-800 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-medium-pink"
-                />
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="shrink-0 bg-dark-pink px-4 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-medium-pink hover:cursor-pointer sm:px-6"
-                >
-                  {submitting ? "Subscribing…" : "Subscribe"}
-                </button>
-              </form>
-            )}
-            {subscriptionError && (
-              <p className="mt-2 text-sm text-light-pink" role="alert">
-                {subscriptionError}
-              </p>
-            )}
+            <SubscribeForm />
           </div>
         </div>
         {/* Bottom bar: stacked and centred on phones, one row from md up */}
