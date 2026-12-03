@@ -1,4 +1,3 @@
-import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import visa from "../assets/images/paymentMethods/visa.webp";
 import mastercard from "../assets/images/paymentMethods/mastercard.webp";

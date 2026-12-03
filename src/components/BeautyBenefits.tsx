@@ -28,7 +28,7 @@ const BeautyBenefits = () => {
   ];
   return (
     <>
-      <div className="benefitBox grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 xl:p-6 mx-4 xl:container xl:mx-auto shadow-lg rounded-lg bg-off-white my-10 my-0 sm:-mt-9 lg:-mt-12 relative z-20">
+      <div className="benefitBox grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 xl:p-6 mx-4 xl:container xl:mx-auto shadow-lg rounded-lg bg-off-white my-10 sm:-mt-9 lg:-mt-12 relative z-20">
         {benefits.map(({ title, description, image }) => (
           <div key={title} className="benefit flex items-center gap-3">
             <img src={image} className="w-10 h-10 lg:w-16 lg:h-16" alt={title} />
