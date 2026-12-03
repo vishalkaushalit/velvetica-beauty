@@ -14,13 +14,13 @@ const Header = () => {
             </div>
             <div className="top-right hidden md:flex items-center gap-4 d-none">
               <a href="#" className="hover:text-gray-300">
-                <FaFacebookF className="text-xs" />
+                <FaFacebookF className="text-md" />
               </a>
               <a href="#" className="hover:text-gray-300">
-                <FaInstagram className="text-xs" />
+                <FaInstagram className="text-md" />
               </a>
               <a href="#" className="hover:text-gray-300">
-                <FaYoutube className="text-xs" />
+                <FaYoutube className="text-md" />
               </a>
             </div>
           </div>
