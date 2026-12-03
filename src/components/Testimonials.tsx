@@ -252,7 +252,7 @@ const PersonInfo = ({ name, designation, rating }: Person) => (
 );
 
 const arrowBase =
-  "flex size-11 items-center justify-center rounded-full transition hover:cursor-pointer";
+  "flex size-11 items-center justify-center rounded-full border border-dark-pink text-dark-pink transition-colors duration-300 hover:cursor-pointer hover:bg-dark-pink hover:text-white outline-none focus:outline-none focus-visible:outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-2 focus-visible:ring-dark-pink focus-visible:ring-offset-2";
 
 const Arrows = ({
   onPrev,
@@ -266,7 +266,7 @@ const Arrows = ({
       type="button"
       aria-label="Previous review"
       onClick={onPrev}
-      className={`${arrowBase} border border-dark-pink text-dark-pink hover:bg-dark-pink hover:text-white`}
+      className={arrowBase}
     >
       <LuArrowLeft size={18} />
     </button>
@@ -274,7 +274,7 @@ const Arrows = ({
       type="button"
       aria-label="Next review"
       onClick={onNext}
-      className={`${arrowBase} bg-dark-pink text-white shadow-md hover:bg-medium-pink`}
+      className={arrowBase}
     >
       <LuArrowRight size={18} />
     </button>
