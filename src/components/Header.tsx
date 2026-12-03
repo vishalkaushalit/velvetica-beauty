@@ -9,8 +9,8 @@ const Header = () => {
         <div className="container mx-auto px-4">
           <div className="top-box flex justify-between items-center">
             <div className="top-left flex items-center gap-2">
-              <FaGift className="text-xs" />
-              <p className="text-xs">Free Shipping on orders over ₹999 | Use code GLOW15 for 15% OFF</p>
+              <FaGift className="text-xs sm:text-base" />
+              <p className="text-xs md:text-[14px]">Free Shipping on orders over ₹999 | Use code GLOW15 for 15% OFF</p>
             </div>
             <div className="top-right hidden md:flex items-center gap-4 d-none">
               <a href="#" className="hover:text-gray-300">
