@@ -29,9 +29,9 @@ const TrustBadges = () => {
   return (
     <>
       <div className="trustBadges bg-light-pink">
-        <div className="benefitBox grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 xl:p-6 mx-4 xl:container xl:mx-auto bg-light-pink">
+        <div className="benefitBox grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 py-4 xl:p-6 mx-4 xl:container xl:mx-auto bg-light-pink">
           {benefits.map(({ title, description, image }) => (
-            <div key={title} className="benefit flex items-center gap-3">
+            <div key={title} className="benefit flex items-center sm:gap-3">
               <img src={image} className="w-10 h-10 lg:w-16 lg:h-16" alt={title} />
               <div className="flex flex-col gap-1 lg:gap-2">
                 <strong className="text-[10px] lg:text-[12px] xl:text-base leading-2 uppercase">{title}</strong>

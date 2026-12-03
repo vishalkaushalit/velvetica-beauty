@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuChevronDown, LuMenu, LuX } from "react-icons/lu";
 import NavbarActions from "./NavbarActions";
 import { Link } from "react-router-dom";
@@ -51,6 +51,14 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [openDropdown, setOpenDropdown] =
         useState<DropdownItem["id"] | null>(null);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setIsScrolled(window.scrollY > 0);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
     const closeMenus = () => {
         setIsOpen(false);
@@ -58,7 +66,9 @@ const Navbar = () => {
     };
 
     return (
-        <header className="bg-white">
+        <header
+            className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${isScrolled ? "shadow-md" : ""}`}
+        >
             <div className="container mx-auto flex flex-wrap items-center justify-between px-4 py-4">
                 <div className="flex items-center justify-between gap-3">
                     <button
@@ -99,7 +109,7 @@ const Navbar = () => {
                 <nav
                     id="main-menu"
                     aria-label="Main navigation"
-                    className={`${isOpen ? "block" : "hidden"} w-full pt-4 md:block md:w-auto md:pt-0 hover:cursor-pointer`}
+                    className={`${isOpen ? "block" : "hidden"} max-h-[calc(100dvh-5rem)] w-full overflow-y-auto pt-4 md:block md:max-h-none md:w-auto md:overflow-visible md:pt-0 hover:cursor-pointer`}
                 >
                     <ul className="flex flex-col gap-6 md:flex-row md:items-center lg:gap-10">
                         {links.map((item) => {
