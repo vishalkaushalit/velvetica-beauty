@@ -85,7 +85,7 @@ const BestSellers = () => {
               <div className="mb-3">
                 <ReviewRatingAndCount rating={rating} count={reviewCount} />
               </div>
-              <Link to="#" className="mt-auto w-full md:w-auto inline-block bg-dark-pink text-white sm:px-6 lg:px-8 py-2 text-xs md:text-xs lg:text-base rounded hover:bg-medium-pink transition-colors duration-300 ease-in-out uppercase">
+              <Link to="#" className="mt-auto w-full md:w-auto inline-block bg-dark-pink text-white sm:px-6 lg:px-8 py-2 text-xs md:text-xs lg:text-base rounded hover:bg-medium-pink transition-colors duration-300 ease-in-out uppercase font-text font-semibold">
                 Add to Cart
               </Link>
             </div>
