@@ -11,12 +11,35 @@ const Footer = () => {
   // Newsletter form: "email" holds what is typed, "subscribed" switches to a thank-you message.
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscriptionError, setSubscriptionError] = useState("");
 
-  const handleSubscribe = (event: FormEvent) => {
+  const handleSubscribe = async (event: FormEvent) => {
     event.preventDefault(); // stop the page from reloading
-    // TODO: send "email" to your newsletter service here.
-    setSubscribed(true);
-    setEmail("");
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubscriptionError("");
+
+    try {
+      const endpoint = import.meta.env.NEWSLETTER_URL;
+      if (!endpoint) throw new Error("Newsletter service is not configured");
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        // Formspree replies with JSON (not a redirect page) when we ask for it.
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (!response.ok) throw new Error("Newsletter subscription failed");
+
+      setSubscribed(true);
+      setEmail("");
+    } catch {
+      setSubscriptionError("Unable to subscribe right now. Please try again later.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const paymentMethods = [
@@ -118,6 +141,7 @@ const Footer = () => {
                   id="newsletter-email"
                   type="email"
                   required
+                  disabled={submitting}
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Enter your email address"
@@ -125,11 +149,17 @@ const Footer = () => {
                 />
                 <button
                   type="submit"
+                  disabled={submitting}
                   className="shrink-0 bg-dark-pink px-4 py-3 text-sm font-bold uppercase text-white transition-colors hover:bg-medium-pink hover:cursor-pointer sm:px-6"
                 >
-                  Subscribe
+                  {submitting ? "Subscribing…" : "Subscribe"}
                 </button>
               </form>
+            )}
+            {subscriptionError && (
+              <p className="mt-2 text-sm text-light-pink" role="alert">
+                {subscriptionError}
+              </p>
             )}
           </div>
         </div>
